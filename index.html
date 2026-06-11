@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Next Hair — Salon &amp; Color Studio</title>
+<meta name="description" content="Next Hair is a bright, joyful hair salon. Cuts, color, styling and treatments — book by phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Karla:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF7EC;
+  --cream-deep:#FFEEDA;
+  --ink:#33231A;
+  --ink-soft:#6B5648;
+  --tangerine:#FF6B35;
+  --raspberry:#E5397B;
+  --marigold:#FFC53D;
+  --leaf:#3E8E63;
+  --white:#FFFFFF;
+  --radius-lg:28px;
+  --radius-blob:58% 42% 55% 45% / 52% 55% 45% 48%;
+  --font-display:"Fraunces", Georgia, serif;
+  --font-body:"Karla", "Segoe UI", sans-serif;
+  --shadow-soft:0 18px 50px -18px rgba(51,35,26,.22);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+
+::selection{background:var(--marigold);color:var(--ink)}
+
+body{
+  font-family:var(--font-body);
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* grain overlay for warmth */
+body::after{
+  content:"";
+  position:fixed;inset:0;
+  pointer-events:none;
+  z-index:999;
+  opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.08}
+
+a{color:inherit}
+
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:.6em;
+  font-family:var(--font-body);font-weight:700;font-size:1rem;
+  text-decoration:none;
+  padding:.95em 1.8em;
+  border-radius:999px;
+  border:2px solid var(--ink);
+  background:var(--tangerine);
+  color:var(--white);
+  box-shadow:4px 4px 0 var(--ink);
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn--ghost{background:var(--cream);color:var(--ink)}
+.btn--rasp{background:var(--raspberry)}
+
+/* ---------- nav ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,247,236,.88);
+  backdrop-filter:blur(10px);
+  border-bottom:2px solid var(--ink);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 24px;max-width:1160px;margin:0 auto;
+}
+.logo{
+  font-family:var(--font-display);
+  font-size:1.7rem;font-weight:800;
+  text-decoration:none;letter-spacing:-.02em;
+  display:flex;align-items:baseline;gap:.18em;
+}
+.logo em{font-style:italic;color:var(--tangerine)}
+.logo .dot{width:.42em;height:.42em;border-radius:50%;background:var(--raspberry);align-self:center}
+.nav-links{display:flex;gap:30px;list-style:none}
+.nav-links a{
+  text-decoration:none;font-weight:700;font-size:.95rem;
+  position:relative;padding-bottom:2px;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:-3px;height:3px;width:0;
+  background:var(--marigold);border-radius:3px;transition:width .25s ease;
+}
+.nav-links a:hover::after{width:100%}
+.nav-call{font-size:.9rem;padding:.6em 1.2em}
+@media(max-width:780px){.nav-links{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:84px 0 110px;overflow:hidden}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+@media(max-width:880px){.hero .wrap{grid-template-columns:1fr}}
+
+.kicker{
+  display:inline-block;
+  font-weight:800;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--raspberry);
+  background:var(--white);
+  border:2px solid var(--ink);
+  border-radius:999px;
+  padding:.45em 1.1em;
+  transform:rotate(-2deg);
+  box-shadow:3px 3px 0 var(--marigold);
+  margin-bottom:26px;
+}
+.hero h1{
+  font-size:clamp(2.9rem,6.4vw,5.2rem);
+  font-weight:560;
+  letter-spacing:-.025em;
+  margin-bottom:24px;
+}
+.hero h1 .swash{font-style:italic;font-weight:430;color:var(--tangerine)}
+.hero h1 .squiggle-word{position:relative;display:inline-block;white-space:nowrap}
+.hero h1 .squiggle-word svg{
+  position:absolute;left:0;right:0;bottom:-.18em;width:100%;height:.32em;overflow:visible;
+}
+.hero h1 .squiggle-word path{
+  stroke:var(--raspberry);stroke-width:7;fill:none;stroke-linecap:round;
+  stroke-dasharray:340;stroke-dashoffset:340;
+  animation:draw 1s ease-out .9s forwards;
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+.hero p.lede{font-size:1.18rem;color:var(--ink-soft);max-width:46ch;margin-bottom:34px}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.hero-note{font-size:.88rem;color:var(--ink-soft);font-style:italic}
+
+/* hero load-in stagger */
+.hero .kicker,.hero h1,.hero p.lede,.hero-cta,.hero-art{
+  opacity:0;transform:translateY(22px);
+  animation:rise .8s cubic-bezier(.21,.8,.32,1) forwards;
+}
+.hero h1{animation-delay:.12s}
+.hero p.lede{animation-delay:.24s}
+.hero-cta{animation-delay:.36s}
+.hero-art{animation-delay:.3s}
+@keyframes rise{to{opacity:1;transform:translateY(0)}}
+
+/* hero artwork — abstract "good hair day" composition */
+.hero-art{position:relative;min-height:380px}
+.blob{
+  position:absolute;border:2.5px solid var(--ink);
+  border-radius:var(--radius-blob);
+}
+.blob-1{
+  width:78%;height:88%;top:2%;left:10%;
+  background:linear-gradient(135deg,var(--marigold),var(--tangerine));
+  animation:bob 7s ease-in-out infinite;
+}
+.blob-2{
+  width:34%;height:36%;bottom:0;left:0;
+  background:var(--raspberry);
+  border-radius:45% 55% 60% 40% / 55% 45% 55% 45%;
+  animation:bob 9s ease-in-out 1s infinite;
+}
+.blob-3{
+  width:22%;height:24%;top:0;right:2%;
+  background:var(--leaf);
+  border-radius:50% 50% 45% 55% / 60% 45% 55% 40%;
+  animation:bob 6s ease-in-out .5s infinite;
+}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(2deg)}}
+
+/* flowing hair strands */
+.strands{position:absolute;inset:0;z-index:2}
+.strands path{
+  fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linecap:round;
+  stroke-dasharray:560;stroke-dashoffset:560;
+  animation:draw-strand 1.6s ease-out forwards;
+}
+.strands path:nth-child(2){animation-delay:.18s}
+.strands path:nth-child(3){animation-delay:.36s}
+.strands path:nth-child(4){animation-delay:.54s}
+@keyframes draw-strand{to{stroke-dashoffset:0}}
+
+.sparkle{position:absolute;font-size:1.9rem;animation:twinkle 2.6s ease-in-out infinite;z-index:3}
+.sp-1{top:6%;left:4%}
+.sp-2{bottom:14%;right:4%;animation-delay:.9s}
+.sp-3{top:46%;right:-2%;animation-delay:1.6s;font-size:1.3rem}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0);opacity:.9}50%{transform:scale(1.35) rotate(18deg);opacity:1}}
+
+/* big soft sun behind hero text */
+.hero::before{
+  content:"";position:absolute;
+  width:540px;height:540px;border-radius:50%;
+  background:radial-gradient(circle,var(--cream-deep) 0%,transparent 68%);
+  top:-140px;left:-140px;z-index:1;
+}
+
+/* ---------- marquee ---------- */
+.marquee{
+  background:var(--ink);color:var(--cream);
+  border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  overflow:hidden;padding:14px 0;
+  transform:rotate(-1.2deg) scale(1.02);
+}
+.marquee-track{
+  display:flex;gap:48px;width:max-content;
+  animation:scroll 26s linear infinite;
+  font-family:var(--font-display);font-style:italic;
+  font-size:1.15rem;white-space:nowrap;
+}
+.marquee-track span b{color:var(--marigold);font-style:normal;margin-right:48px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- sections shared ---------- */
+section{padding:96px 0}
+.sec-head{max-width:620px;margin-bottom:56px}
+.sec-head .eyebrow{
+  font-weight:800;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--tangerine);display:flex;align-items:center;gap:12px;margin-bottom:14px;
+}
+.sec-head .eyebrow::before{content:"";width:34px;height:3px;background:var(--tangerine);border-radius:3px}
+.sec-head h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.02em}
+.sec-head h2 em{font-style:italic;font-weight:430;color:var(--raspberry)}
+.sec-head p{margin-top:14px;color:var(--ink-soft);font-size:1.05rem}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.21,.8,.32,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ---------- services ---------- */
+#services{background:var(--white);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+@media(max-width:780px){.svc-grid{grid-template-columns:1fr}}
+.svc-card{
+  border:2px solid var(--ink);border-radius:var(--radius-lg);
+  padding:34px 32px;background:var(--cream);
+  position:relative;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.svc-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-soft)}
+.svc-card:nth-child(1){background:#FFF1DC}
+.svc-card:nth-child(2){background:#FDE7F0}
+.svc-card:nth-child(3){background:#E9F4EC}
+.svc-card:nth-child(4){background:#FFF9E3}
+.svc-card .svc-icon{
+  width:54px;height:54px;display:grid;place-items:center;
+  font-size:1.5rem;margin-bottom:18px;
+  background:var(--white);border:2px solid var(--ink);
+  border-radius:46% 54% 52% 48% / 55% 46% 54% 45%;
+}
+.svc-card h3{font-size:1.5rem;margin-bottom:6px}
+.svc-card .svc-sub{font-size:.92rem;color:var(--ink-soft);margin-bottom:20px}
+.svc-card ul{list-style:none}
+.svc-card li{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  padding:10px 0;font-weight:500;
+}
+.svc-card li + li{border-top:1.5px dashed rgba(51,35,26,.25)}
+.svc-card li .price{
+  font-family:var(--font-display);font-weight:700;font-size:1.08rem;white-space:nowrap;
+}
+.svc-card li .from{font-size:.75rem;font-weight:700;color:var(--ink-soft);margin-right:.3em}
+.price-note{
+  margin-top:36px;
+  display:flex;align-items:center;gap:14px;
+  background:var(--marigold);
+  border:2px solid var(--ink);border-radius:18px;
+  padding:16px 22px;font-weight:600;font-size:.95rem;
+  box-shadow:4px 4px 0 var(--ink);
+  max-width:640px;
+}
+.price-note .star{font-size:1.4rem}
+
+/* ---------- gallery ---------- */
+.gal-grid{
+  display:grid;gap:22px;
+  grid-template-columns:repeat(3,1fr);
+  grid-auto-rows:230px;
+}
+@media(max-width:880px){.gal-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.gal-grid{grid-template-columns:1fr;grid-auto-rows:280px}}
+.gal-item{
+  position:relative;overflow:hidden;
+  border:2px solid var(--ink);border-radius:22px;
+  background:var(--cream-deep);
+}
+.gal-item.tall{grid-row:span 2}
+.gal-item img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .6s cubic-bezier(.21,.8,.32,1);
+}
+.gal-item:hover img{transform:scale(1.06) rotate(.5deg)}
+.gal-item .tag{
+  position:absolute;left:14px;bottom:14px;
+  background:var(--white);border:2px solid var(--ink);
+  border-radius:999px;padding:.35em 1em;
+  font-weight:800;font-size:.8rem;letter-spacing:.04em;
+  transform:rotate(-2deg);
+  box-shadow:3px 3px 0 var(--ink);
+}
+.gal-item:nth-child(2n) .tag{transform:rotate(1.5deg);background:var(--marigold)}
+.gal-item:nth-child(3n) .tag{background:#FDE7F0}
+/* gradient fallback when an image can't load */
+.gal-item.noimg{display:grid;place-items:center}
+.gal-item.noimg::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(140deg,var(--marigold),var(--tangerine) 55%,var(--raspberry));
+}
+.gal-item.noimg .fallback{
+  position:relative;font-family:var(--font-display);font-style:italic;
+  font-size:1.5rem;color:var(--white);text-shadow:1px 2px 0 rgba(51,35,26,.4);
+}
+
+/* ---------- reviews ---------- */
+#reviews{background:var(--raspberry);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);position:relative;overflow:hidden}
+#reviews::before,#reviews::after{
+  content:"✦";position:absolute;font-size:7rem;color:rgba(255,247,236,.18);
+}
+#reviews::before{top:30px;left:5%}
+#reviews::after{bottom:20px;right:6%}
+#reviews .sec-head .eyebrow{color:var(--marigold)}
+#reviews .sec-head .eyebrow::before{background:var(--marigold)}
+#reviews .sec-head h2{color:var(--white)}
+#reviews .sec-head h2 em{color:var(--marigold)}
+
+.slider{position:relative;max-width:760px;margin:0 auto}
+.slides{position:relative;min-height:300px}
+.slide{
+  position:absolute;inset:0;
+  background:var(--cream);
+  border:2px solid var(--ink);border-radius:var(--radius-lg);
+  padding:44px 48px;
+  display:flex;flex-direction:column;justify-content:center;gap:18px;
+  opacity:0;transform:translateY(16px) rotate(.6deg);
+  transition:opacity .55s ease,transform .55s ease;
+  pointer-events:none;
+  box-shadow:6px 6px 0 var(--ink);
+}
+.slide.active{opacity:1;transform:translateY(0) rotate(0);pointer-events:auto}
+.slide .stars{color:var(--tangerine);font-size:1.2rem;letter-spacing:.18em}
+.slide blockquote{
+  font-family:var(--font-display);font-style:italic;
+  font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.4;font-weight:450;
+}
+.slide cite{font-style:normal;font-weight:800;font-size:.95rem}
+.slide cite span{display:block;font-weight:500;color:var(--ink-soft);font-size:.85rem}
+@media(max-width:600px){.slide{padding:30px 26px}.slides{min-height:360px}}
+
+.slider-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:30px}
+.slider-arrow{
+  width:46px;height:46px;border-radius:50%;
+  border:2px solid var(--ink);background:var(--marigold);
+  font-size:1.1rem;font-weight:800;cursor:pointer;color:var(--ink);
+  box-shadow:3px 3px 0 var(--ink);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.slider-arrow:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.slider-arrow:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+.dots{display:flex;gap:10px}
+.dot{
+  width:12px;height:12px;border-radius:50%;cursor:pointer;
+  border:2px solid var(--cream);background:transparent;padding:0;
+  transition:background .2s ease,transform .2s ease;
+}
+.dot.active{background:var(--marigold);border-color:var(--ink);transform:scale(1.25)}
+
+/* ---------- location ---------- */
+.loc-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center}
+@media(max-width:840px){.loc-grid{grid-template-columns:1fr}}
+.loc-info h3{font-size:1.35rem;margin-bottom:6px}
+.loc-block{margin-bottom:28px}
+.loc-block p{color:var(--ink-soft)}
+.loc-block .big{font-family:var(--font-display);font-size:1.3rem;color:var(--ink);font-weight:600}
+.hours{list-style:none;max-width:340px}
+.hours li{display:flex;justify-content:space-between;padding:8px 0;font-weight:500}
+.hours li + li{border-top:1.5px dashed rgba(51,35,26,.25)}
+.hours li.closed span:last-child{color:var(--raspberry);font-weight:800}
+
+.map-card{
+  border:2px solid var(--ink);border-radius:var(--radius-lg);
+  overflow:hidden;background:#FBEFDF;
+  box-shadow:8px 8px 0 var(--marigold), 8px 8px 0 2px var(--ink);
+}
+.map-card svg{display:block;width:100%;height:auto}
+.map-pin{animation:pin-bounce 2.2s ease-in-out infinite;transform-origin:center bottom}
+@keyframes pin-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* ---------- contact ---------- */
+#contact{background:var(--ink);color:var(--cream);text-align:center;position:relative;overflow:hidden}
+#contact .wrap{position:relative;z-index:2}
+#contact::before{
+  content:"";position:absolute;
+  width:680px;height:680px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,107,53,.22),transparent 65%);
+  top:-200px;left:50%;transform:translateX(-50%);
+}
+#contact .eyebrow{
+  font-weight:800;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--marigold);margin-bottom:18px;display:block;
+}
+#contact h2{font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.02em;margin-bottom:14px}
+#contact h2 em{font-style:italic;font-weight:430;color:var(--tangerine)}
+#contact p{color:rgba(255,247,236,.75);max-width:46ch;margin:0 auto 38px}
+.phone-big{
+  display:inline-flex;align-items:center;gap:.5em;
+  font-family:var(--font-display);
+  font-size:clamp(1.7rem,4.6vw,3rem);font-weight:700;
+  color:var(--ink);text-decoration:none;
+  background:var(--marigold);
+  border:2px solid var(--cream);border-radius:999px;
+  padding:.42em 1.1em;
+  box-shadow:6px 6px 0 var(--tangerine);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.phone-big:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--tangerine)}
+.phone-big .ring{display:inline-block;animation:ring 3.4s ease-in-out infinite;transform-origin:top center}
+@keyframes ring{0%,86%,100%{transform:rotate(0)}88%{transform:rotate(14deg)}90%{transform:rotate(-12deg)}92%{transform:rotate(10deg)}94%{transform:rotate(-8deg)}96%{transform:rotate(4deg)}}
+.contact-small{margin-top:26px;font-size:.92rem;color:rgba(255,247,236,.6)}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:rgba(255,247,236,.6);border-top:1.5px solid rgba(255,247,236,.18);padding:26px 0;font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .foot-logo{font-family:var(--font-display);font-weight:800;color:var(--cream);font-size:1.05rem}
+footer .foot-logo em{font-style:italic;color:var(--tangerine)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#top">Next<em>Hair</em><span class="dot" aria-hidden="true"></span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">The Looks</a></li>
+      <li><a href="#reviews">Love Notes</a></li>
+      <li><a href="#location">Find Us</a></li>
+    </ul>
+    <a class="btn btn--rasp nav-call" href="tel:+27832539305">☎ +27 (83) 253-9305</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-label="Welcome">
+    <div class="wrap">
+      <div>
+        <span class="kicker">✂ Salon &amp; Color Studio</span>
+        <h1>
+          Your next<br>
+          <span class="squiggle-word">good hair day
+            <svg viewBox="0 0 300 24" aria-hidden="true" preserveAspectRatio="none">
+              <path d="M4 14 Q 30 4, 56 13 T 108 13 T 160 13 T 212 13 T 264 13 T 296 12"/>
+            </svg>
+          </span><br>
+          starts <span class="swash">here.</span>
+        </h1>
+        <p class="lede">Next Hair is a sunlit little studio where great cuts, joyful color and very good conversation happen daily. Walk in stressed, float out fabulous.</p>
+        <div class="hero-cta">
+          <a class="btn" href="tel:+27832539305">☎ Call to Book</a>
+          <a class="btn btn--ghost" href="#services">See Services ↓</a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <svg class="strands" viewBox="0 0 400 380" preserveAspectRatio="xMidYMid meet">
+          <path d="M120 60 C 200 40, 250 120, 200 180 S 120 280, 200 330"/>
+          <path d="M160 50 C 250 50, 290 140, 235 200 S 160 290, 240 340"/>
+          <path d="M200 45 C 300 60, 320 160, 265 215 S 205 300, 285 345"/>
+          <path d="M90 90 C 150 80, 175 150, 140 200 S 95 290, 160 330"/>
+        </svg>
+        <span class="sparkle sp-1">✦</span>
+        <span class="sparkle sp-2">✦</span>
+        <span class="sparkle sp-3">✺</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>fresh cuts <b>✦</b> bold color <b>✦</b> happy heads <b>✦</b> walk-ins welcome <b>✦</b> est. 2017 <b>✦</b></span>
+      <span>fresh cuts <b>✦</b> bold color <b>✦</b> happy heads <b>✦</b> walk-ins welcome <b>✦</b> est. 2017 <b>✦</b></span>
+    </div>
+  </div>
+
+  <!-- ============ SERVICES ============ -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Services &amp; Pricing</span>
+        <h2>Whatever your hair is <em>dreaming</em> of</h2>
+        <p>From a quick tidy-up to a full transformation — every appointment starts with a chat and ends with a mirror moment.</p>
+      </div>
+
+      <div class="svc-grid">
+        <article class="svc-card reveal">
+          <div class="svc-icon" aria-hidden="true">✂️</div>
+          <h3>Cuts</h3>
+          <p class="svc-sub">Precision cuts, finished with a style.</p>
+          <ul>
+            <li>Women's Cut &amp; Style <span class="price"><span class="from">from</span>$65</span></li>
+            <li>Men's Cut <span class="price"><span class="from">from</span>$40</span></li>
+            <li>Kids (under 12) <span class="price"><span class="from">from</span>$28</span></li>
+            <li>Fringe / Bang Trim <span class="price">$15</span></li>
+          </ul>
+        </article>
+
+        <article class="svc-card reveal">
+          <div class="svc-icon" aria-hidden="true">🎨</div>
+          <h3>Color</h3>
+          <p class="svc-sub">Sun-kissed, statement, or somewhere in between.</p>
+          <ul>
+            <li>Root Touch-Up <span class="price"><span class="from">from</span>$75</span></li>
+            <li>Full Color <span class="price"><span class="from">from</span>$110</span></li>
+            <li>Balayage / Highlights <span class="price"><span class="from">from</span>$160</span></li>
+            <li>Fashion / Vivid Color <span class="price"><span class="from">from</span>$190</span></li>
+          </ul>
+        </article>
+
+        <article class="svc-card reveal">
+          <div class="svc-icon" aria-hidden="true">💨</div>
+          <h3>Styling</h3>
+          <p class="svc-sub">For big days and "just because" days.</p>
+          <ul>
+            <li>Blowout <span class="price"><span class="from">from</span>$45</span></li>
+            <li>Curls / Waves Set <span class="price"><span class="from">from</span>$55</span></li>
+            <li>Updo / Event Style <span class="price"><span class="from">from</span>$85</span></li>
+            <li>Braiding <span class="price"><span class="from">from</span>$60</span></li>
+          </ul>
+        </article>
+
+        <article class="svc-card reveal">
+          <div class="svc-icon" aria-hidden="true">🫧</div>
+          <h3>Treatments</h3>
+          <p class="svc-sub">A little TLC for thirsty, tired hair.</p>
+          <ul>
+            <li>Deep Conditioning <span class="price"><span class="from">from</span>$35</span></li>
+            <li>Scalp Treatment <span class="price"><span class="from">from</span>$50</span></li>
+            <li>Keratin Smoothing <span class="price"><span class="from">from</span>$220</span></li>
+            <li>Gloss &amp; Shine <span class="price"><span class="from">from</span>$55</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="price-note reveal"><span class="star" aria-hidden="true">✦</span> Prices may vary depending on hair length, thickness and product — and may be outdated, so give us a ring for an exact quote!</p>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">The Looks</span>
+        <h2>Fresh out of <em>our chairs</em></h2>
+        <p>Real clients, real hair, really good days. Come get yours.</p>
+      </div>
+
+      <div class="gal-grid">
+        <figure class="gal-item tall reveal">
+          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=70&auto=format&fit=crop" alt="Inside the Next Hair studio with styling chairs and big windows" loading="lazy">
+          <figcaption class="tag">The Studio</figcaption>
+        </figure>
+        <figure class="gal-item reveal">
+          <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=800&q=70&auto=format&fit=crop" alt="Stylist blow-drying a client's fresh style" loading="lazy">
+          <figcaption class="tag">Blowout Glow</figcaption>
+        </figure>
+        <figure class="gal-item reveal">
+          <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=800&q=70&auto=format&fit=crop" alt="Stylist shaping soft waves" loading="lazy">
+          <figcaption class="tag">Soft Waves</figcaption>
+        </figure>
+        <figure class="gal-item reveal">
+          <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=800&q=70&auto=format&fit=crop" alt="Barber detailing a crisp skin fade" loading="lazy">
+          <figcaption class="tag">Fresh Fade</figcaption>
+        </figure>
+        <figure class="gal-item tall reveal">
+          <img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=800&q=70&auto=format&fit=crop" alt="Client showing off vibrant fresh color" loading="lazy">
+          <figcaption class="tag">Vivid Color</figcaption>
+        </figure>
+        <figure class="gal-item reveal">
+          <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=800&q=70&auto=format&fit=crop" alt="Client showing off defined natural curls" loading="lazy">
+          <figcaption class="tag">Natural Curls</figcaption>
+        </figure>
+        <figure class="gal-item reveal">
+          <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=800&q=70&auto=format&fit=crop" alt="Finishing touches on a sharp cut and style" loading="lazy">
+          <figcaption class="tag">Cut &amp; Style</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section id="reviews">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Love Notes</span>
+        <h2>Kind words from <em>happy heads</em></h2>
+      </div>
+
+      <div class="slider reveal" id="review-slider">
+        <div class="slides">
+          <article class="slide active">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>"I came in with a photo and left looking better than the photo. The balayage is unreal — strangers stop me to ask where I get my hair done."</blockquote>
+            <cite>Maya R. <span>Balayage &amp; cut</span></cite>
+          </article>
+          <article class="slide">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>"The happiest little salon. Great music, great people, and the best fade I've had in years. I'm never going anywhere else."</blockquote>
+            <cite>Devon K. <span>Men's cut</span></cite>
+          </article>
+          <article class="slide">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>"They did my wedding updo and I cried (happy tears, the hairspray survived). It held through six hours of dancing."</blockquote>
+            <cite>Priya S. <span>Event styling</span></cite>
+          </article>
+          <article class="slide">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>"My daughter was nervous about her first big haircut — they made it a party. She hasn't stopped flipping her hair since."</blockquote>
+            <cite>Carmen L. <span>Kids cut</span></cite>
+          </article>
+          <article class="slide">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>"Asked for 'something fun' and trusted the process. Walked out with copper waves and a brand-new personality. 10/10."</blockquote>
+            <cite>Jules T. <span>Vivid color</span></cite>
+          </article>
+        </div>
+        <div class="slider-controls">
+          <button class="slider-arrow" id="prev" aria-label="Previous review">←</button>
+          <div class="dots" id="dots" role="tablist" aria-label="Choose review"></div>
+          <button class="slider-arrow" id="next" aria-label="Next review">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOCATION ============ -->
+  <section id="location">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Find Us</span>
+        <h2>Come say <em>hi</em></h2>
+        <p>You'll find us on Robin Drive in Fourways — look for the tangerine awning.</p>
+      </div>
+
+      <div class="loc-grid">
+        <div class="loc-info reveal">
+          <div class="loc-block">
+            <h3>📍 Address</h3>
+            <p class="big">6 Robin Drive</p>
+            <p>Fourways, Sandton<br>South Africa</p>
+          </div>
+          <div class="loc-block">
+            <h3>🕐 Hours</h3>
+            <ul class="hours">
+              <li><span>Tue – Sat</span><span>7am – 5pm</span></li>
+              <li class="closed"><span>Sunday</span><span>Closed</span></li>
+              <li class="closed"><span>Monday</span><span>Closed</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="map-card reveal" aria-label="Stylized map showing the salon on Robin Drive in Fourways">
+          <svg viewBox="0 0 520 400" role="img">
+            <rect width="520" height="400" fill="#FBEFDF"/>
+            <!-- park -->
+            <rect x="350" y="250" width="170" height="150" rx="14" fill="#CDE6D4"/>
+            <circle cx="400" cy="300" r="14" fill="#8FC9A3"/>
+            <circle cx="445" cy="330" r="18" fill="#8FC9A3"/>
+            <circle cx="480" cy="290" r="11" fill="#8FC9A3"/>
+            <!-- water -->
+            <path d="M0 0 L90 0 Q70 80 90 160 Q105 230 70 400 L0 400 Z" fill="#BFE0E8"/>
+            <!-- streets -->
+            <rect x="80" y="150" width="440" height="34" fill="#fff" stroke="#E8D8C2"/>
+            <rect x="230" y="0" width="34" height="400" fill="#fff" stroke="#E8D8C2"/>
+            <rect x="80" y="300" width="440" height="26" fill="#fff" stroke="#E8D8C2"/>
+            <rect x="390" y="0" width="26" height="400" fill="#fff" stroke="#E8D8C2"/>
+            <!-- street dashes -->
+            <line x1="90" y1="167" x2="520" y2="167" stroke="#E2B95F" stroke-width="3" stroke-dasharray="16 14"/>
+            <line x1="247" y1="0" x2="247" y2="400" stroke="#E2B95F" stroke-width="3" stroke-dasharray="16 14"/>
+            <!-- street labels -->
+            <text x="300" y="143" font-family="Karla,sans-serif" font-weight="800" font-size="15" fill="#6B5648">ROBIN DRIVE</text>
+            <text x="218" y="262" font-family="Karla,sans-serif" font-weight="800" font-size="15" fill="#6B5648" transform="rotate(-90 218 262)">LESLIE AVENUE</text>
+            <!-- buildings -->
+            <rect x="110" y="40" width="80" height="70" rx="8" fill="#F3E2CB"/>
+            <rect x="300" y="40" width="60" height="70" rx="8" fill="#F3E2CB"/>
+            <rect x="110" y="220" width="84" height="50" rx="8" fill="#F3E2CB"/>
+            <rect x="300" y="210" width="60" height="60" rx="8" fill="#F3E2CB"/>
+            <rect x="120" y="340" width="84" height="44" rx="8" fill="#F3E2CB"/>
+            <!-- salon block -->
+            <rect x="270" y="190" width="14" height="14" rx="4" fill="#FF6B35"/>
+            <!-- pin -->
+            <g class="map-pin">
+              <path d="M277 120 C 252 120 240 140 240 156 C 240 180 277 208 277 208 C 277 208 314 180 314 156 C 314 140 302 120 277 120 Z" fill="#E5397B" stroke="#33231A" stroke-width="3"/>
+              <circle cx="277" cy="155" r="14" fill="#FFF7EC" stroke="#33231A" stroke-width="3"/>
+              <text x="277" y="161" text-anchor="middle" font-family="Karla,sans-serif" font-weight="800" font-size="15" fill="#33231A">✂</text>
+            </g>
+            <!-- compass -->
+            <g transform="translate(478,44)">
+              <circle r="22" fill="#FFF7EC" stroke="#33231A" stroke-width="2.5"/>
+              <path d="M0 -13 L5 6 L0 2 L-5 6 Z" fill="#E5397B"/>
+              <text y="-26" text-anchor="middle" font-family="Karla,sans-serif" font-weight="800" font-size="13" fill="#33231A">N</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <div class="wrap">
+      <span class="eyebrow">Contact Us</span>
+      <h2>Ready when <em>you</em> are</h2>
+      <p>We book by phone only — because planning your hair deserves a human voice. Give us a call and we'll find you the perfect slot.</p>
+      <a class="phone-big" href="tel:+27832539305"><span class="ring" aria-hidden="true">☎</span> +27 (83) 253-9305</a>
+      <p class="contact-small">Tue–Sat, 7am – 5pm · Walk-ins welcome when chairs are free</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="foot-logo">Next<em>Hair</em></span>
+    <span>6 Robin Drive, Fourways, Sandton · +27 (83) 253-9305</span>
+    <span>© 2026 Next Hair. Made with ✂ &amp; ♥</span>
+  </div>
+</footer>
+
+<script>
+// ---- review slideshow ----
+(function(){
+  const slides = document.querySelectorAll('.slide');
+  const dotsBox = document.getElementById('dots');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const slider = document.getElementById('review-slider');
+  let current = 0, timer;
+
+  slides.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', 'Review ' + (i + 1));
+    d.addEventListener('click', () => { go(i); restart(); });
+    dotsBox.appendChild(d);
+  });
+  const dots = dotsBox.querySelectorAll('.dot');
+
+  function go(i){
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (i + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+  function restart(){ clearInterval(timer); timer = setInterval(() => go(current + 1), 5500); }
+
+  prev.addEventListener('click', () => { go(current - 1); restart(); });
+  next.addEventListener('click', () => { go(current + 1); restart(); });
+  slider.addEventListener('mouseenter', () => clearInterval(timer));
+  slider.addEventListener('mouseleave', restart);
+  restart();
+})();
+
+// ---- scroll reveal ----
+(function(){
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+
+// ---- gallery image fallback: swap broken images for a styled gradient card ----
+document.querySelectorAll('.gal-item img').forEach(img => {
+  img.addEventListener('error', () => {
+    const item = img.closest('.gal-item');
+    const label = item.querySelector('.tag').textContent;
+    img.remove();
+    item.classList.add('noimg');
+    const f = document.createElement('span');
+    f.className = 'fallback';
+    f.textContent = label;
+    item.prepend(f);
+  });
+});
+</script>
+</body>
+</html>
